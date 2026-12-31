@@ -1,49 +1,54 @@
-import streamlit as st
 import os
-from langchain_google_genai import GoogleGenerativeAI
+
+import streamlit as st
+from dotenv import load_dotenv
 from langchain.prompts import PromptTemplate
+from langchain_google_genai import GoogleGenerativeAI
 
-# ✅ Set API key securely
-GOOGLE_API_KEY = "your api key"  # 🔴 Replace with your actual API key for security concern i did not mentioned my api key here
-os.environ["GOOGLE_API_KEY"] = GOOGLE_API_KEY  # ✅ Store API key in environment
+load_dotenv()
+GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
 
-# ✅ Initialize LangChain's Google GenAI Model
-llm = GoogleGenerativeAI(model="gemini-1.5-pro")
-
-# ✅ Streamlit UI
-st.set_page_config(page_title="AI Travel Planner", layout="centered")
+st.set_page_config(page_title="AI-Powered Travel Planner", layout="centered")
 st.title("🌍 AI-Powered Travel Planner")
-st.write("Find the best travel options between two locations.")
+st.write("Explore suggested travel options between two locations.")
 
-# ✅ User Inputs
-source = st.text_input("Enter source location:")
-destination = st.text_input("Enter destination:")
+if not GOOGLE_API_KEY:
+    st.error("GOOGLE_API_KEY is missing. Add it to your environment or local .env file.")
+    st.stop()
 
-# ✅ Define Prompt with LangChain
-prompt_template = PromptTemplate(
-    input_variables=["source", "destination"],
-    template="""
-    You are an AI travel planner. Suggest the best travel options between {source} and {destination}.
-    Consider options like flights, trains, buses, and taxis with estimated costs.
-    Provide a well-structured response.
-    """
+llm = GoogleGenerativeAI(
+    model="gemini-1.5-pro",
+    google_api_key=GOOGLE_API_KEY,
 )
 
-def get_travel_options(source, destination):
-    """Fetch travel options using LangChain's Google GenAI."""
-    try:
-        prompt = prompt_template.format(source=source, destination=destination)
-        response = llm(prompt)
-        return response if response else "No travel data available."
-    except Exception as e:
-        return f"Error fetching travel options: {str(e)}"
+prompt_template = PromptTemplate(
+    input_variables=["source", "destination"],
+    template=(
+        "You are a travel planning assistant. Suggest possible travel options "
+        "between {source} and {destination}. Consider flights, trains, buses "
+        "and taxis where relevant. Clearly label estimates and explain that "
+        "prices and schedules must be verified with providers."
+    ),
+)
 
-# ✅ Button to Generate Travel Options
+
+def get_travel_options(source: str, destination: str) -> str:
+    """Generate AI-assisted travel suggestions for a route."""
+    prompt = prompt_template.format(source=source, destination=destination)
+    response = llm.invoke(prompt)
+    return str(response)
+
+
+source = st.text_input("Enter source location")
+destination = st.text_input("Enter destination")
+
 if st.button("Find Travel Options"):
-    if source and destination:
-        with st.spinner("Fetching best travel routes..."):
-            response = get_travel_options(source, destination)
-            st.success("Travel recommendations fetched!")
-            st.write(response)
+    if source.strip() and destination.strip():
+        with st.spinner("Generating travel suggestions..."):
+            try:
+                st.subheader("Suggested travel options")
+                st.write(get_travel_options(source, destination))
+            except Exception as exc:
+                st.error(f"Unable to generate travel suggestions: {exc}")
     else:
-        st.warning("Please enter both source and destination.")
+        st.warning("Please enter both a source and a destination.")
