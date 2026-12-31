@@ -1,57 +1,59 @@
-# ✈️ AI-Powered Travel Planner
+# AI-Powered Travel Planner
 
-**AI-Powered Travel Planner** is a smart itinerary generator that uses AI to help users plan their trips based on destination, budget, and travel duration. Developed by **Pratyush Paradarshi Patra**, this project leverages OpenAI's language model API to build personalized travel experiences quickly and efficiently.
+A Streamlit application that uses Google's Gemini model through LangChain to generate AI-assisted travel suggestions for a route.
 
-![Python](https://img.shields.io/badge/Built%20With-Python-blue)
-![Flask](https://img.shields.io/badge/Framework-Flask-lightgrey)
-![AI](https://img.shields.io/badge/Powered%20By-OpenAI-green)
-![License](https://img.shields.io/badge/License-MIT-yellow)
+## Features
 
----
+- Collects a source and destination.
+- Generates a structured overview of possible transport options.
+- Prompts the model to consider flights, trains, buses and taxis.
+- Reminds users to verify prices and schedules with travel providers.
 
-## 🧠 Features
+## Tech stack
 
-- 🗺️ Generates day-wise travel itineraries using AI  
-- 🎯 Takes input like location, number of days, and budget  
-- 🧠 Uses OpenAI GPT for smart text generation  
-- 🖥️ Clean and responsive UI using HTML, CSS, and Bootstrap  
-- 🔒 Secure API integration via environment variables
+- Python
+- Streamlit
+- LangChain
+- langchain-google-genai
+- Google Gemini API
 
----
+## Run locally
 
-## 🛠️ Tech Stack
+1. Clone the repository:
 
-- **Frontend**: HTML, CSS, Bootstrap  
-- **Backend**: Python, Flask  
-- **AI Engine**: OpenAI GPT API  
-- **Others**: Git, GitHub, .env config
+   ```bash
+   git clone https://github.com/pratyush-1235/AI-POWERED-TRAVEL-PLANNER.git
+   cd AI-POWERED-TRAVEL-PLANNER
+   ```
 
----
-Create .env file and add your OpenAI API key:
-OPENAI_API_KEY=your_openai_api_key
-Then run the app:
-python app.py
-Visit: http://127.0.0.1:5000/
+2. Create and activate a virtual environment:
 
-💡 How It Works
-User fills in travel destination, budget, and number of days
+   ```bash
+   python -m venv .venv
+   # Windows PowerShell
+   .venv\Scripts\Activate.ps1
+   # macOS/Linux
+   source .venv/bin/activate
+   ```
 
-Flask backend sends prompt to OpenAI GPT API
+3. Install dependencies:
 
-AI returns a complete, formatted travel plan
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-UI displays the custom itinerary
+4. Create a local `.env` file:
 
-🌍 Use Case
-This app is perfect for solo travelers, backpackers, or busy professionals who want smart and fast travel suggestions without having to manually search through blogs or travel agents.
-## 🚀 How to Run Locally
+   ```env
+   GOOGLE_API_KEY=your_api_key
+   ```
 
-```bash
-git clone https://github.com/pratyush-1235/AI-POWERED-TRAVEL-PLANNER.git
-cd AI-POWERED-TRAVEL-PLANNER
-python -m venv venv
-source venv/bin/activate  # On Windows use: venv\Scripts\activate
-pip install -r requirements.txt
-'''
+5. Start the application:
 
+   ```bash
+   streamlit run app.py
+   ```
 
+## Important
+
+This project generates AI-assisted suggestions, not live booking availability or verified fares. Confirm routes, schedules and prices with transport providers before making travel decisions. Keep API credentials out of source control.
